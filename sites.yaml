@@ -1,0 +1,109 @@
+# Teknofest Tedarik Rehberi (5 Aralık 2026) içindeki mağaza/katalog siteleri.
+# Alanlar:
+#   ad        : görünen isim
+#   url       : ana sayfa (arama formu buradan otomatik bulunur)
+#   kategori  : filtrelemek için (--kategori dagitici,yerel ...)
+#   aktif     : false ise varsayılan taramaya girmez (--hepsi ile girer)
+#   arama_url : (isteğe bağlı) elle bildiğiniz arama adresi, {q} yerine sorgu gelir.
+#               Verilirse otomatik keşif yapılmaz. Örn: https://site.com/arama?q={q}
+#
+# Resmi kaynaklar (teknofest.org, istka.org.tr, murata.com, uskudar.edu.tr) mağaza
+# olmadığı için listeye alınmadı. PCB ve 3B baskı firmaları teklif tabanlı çalıştığı
+# için varsayılan olarak kapalıdır (aktif: false).
+
+# ---------- Büyük distribütörler (parça numarasıyla arama) ----------
+sites:
+  - {ad: DigiKey,               url: "https://www.digikey.com/",            kategori: dagitici}
+  - {ad: EKOM / e-komponent,    url: "https://www.e-komponent.com/",        kategori: dagitici}
+  - {ad: Farnell Türkiye,       url: "https://tr.farnell.com/",             kategori: dagitici}
+  - {ad: Farnell / SAMM,        url: "https://farnell.samm.com/",           kategori: dagitici}
+  - {ad: Mouser Türkiye,        url: "https://www.mouser.com.tr/",          kategori: dagitici}
+  - {ad: TME Türkiye,           url: "https://www.tme.eu/tr/tr/",           kategori: dagitici}
+  - {ad: RS Türkiye,            url: "https://tr.rsdelivers.com/",          kategori: dagitici}
+  - {ad: LCSC,                  url: "https://www.lcsc.com/",               kategori: dagitici}
+  - {ad: Bürklin Elektronik,    url: "https://www.buerklin.com/en/",        kategori: dagitici}
+  - {ad: Elektronomi / Distrelec, url: "https://www.elektronomi.com/",      kategori: dagitici}
+  - {ad: Arrow,                 url: "https://www.arrow.com/",              kategori: dagitici}
+  - {ad: Avnet (Abacus / EBV),  url: "https://my.avnet.com/",               kategori: dagitici}
+  - {ad: Future Electronics,    url: "https://www.futureelectronics.com/",  kategori: dagitici}
+  - {ad: Rutronik,              url: "https://www.rutronik.com/",           kategori: dagitici}
+  - {ad: TTI,                   url: "https://www.ttieurope.com/",          kategori: dagitici}
+
+# ---------- Stok arama motorları (tek sorguda çok satıcı) ----------
+  - {ad: Komponent Ara,         url: "https://www.komponentara.com/",       kategori: arama-motoru}
+  - {ad: Octopart,              url: "https://octopart.com/",               kategori: arama-motoru}
+  - {ad: Findchips,             url: "https://www.findchips.com/",          kategori: arama-motoru}
+  - {ad: TrustedParts,          url: "https://www.trustedparts.com/en",     kategori: arama-motoru}
+
+# ---------- Türkiye'de yerel komponent satıcıları ----------
+  - {ad: Özdisan,               url: "https://www.ozdisan.com/",            kategori: yerel}
+  - {ad: Empa Elektronik,       url: "https://empa.com/",                   kategori: yerel}
+  - {ad: Megasan Elektronik,    url: "https://www.megasan.com/tr/",         kategori: yerel}
+  - {ad: SEMKO Elektronik,      url: "https://semkoelektronik.com.tr/",     kategori: yerel}
+  - {ad: Ansal Komponent,       url: "https://www.ansalcomponent.com/tr",   kategori: yerel}
+  - {ad: EKO Elektronik,        url: "https://www.ekoelektronik.net/",      kategori: yerel}
+  - {ad: Demsay Elektronik,     url: "https://www.demsay.com/",             kategori: yerel}
+  - {ad: KMC Elektronik,        url: "https://kmcelektronik.com.tr/",       kategori: yerel}
+  - {ad: Signal Elektronik,     url: "https://www.signal.com.tr/",          kategori: yerel}
+  - {ad: Elektroges,            url: "https://elektroges.com/",             kategori: yerel}
+  - {ad: KomponentGetir,        url: "https://komponentgetir.com/",         kategori: yerel}
+  - {ad: Aselkom Elektronik,    url: "https://www.aselkom.com.tr/",         kategori: yerel}
+  - {ad: Chip-San,              url: "https://www.chip-san.com/",           kategori: yerel}
+  - {ad: Fidersan,              url: "https://www.fidersan.com/",           kategori: yerel}
+  - {ad: Koel Elektronik,       url: "https://koel.com.tr/",                kategori: yerel}
+  - {ad: Ser Elektronik,        url: "https://serelektronik.com/",          kategori: yerel}
+
+# ---------- Prototipleme / robotik mağazaları ----------
+  - {ad: Direnc.net,            url: "https://www.direnc.net/",             kategori: prototip}
+  - {ad: Robotistan,            url: "https://www.robotistan.com/",         kategori: prototip}
+  - {ad: Robolink Market,       url: "https://www.robolinkmarket.com/",     kategori: prototip}
+  - {ad: Komponentci,           url: "https://www.komponentci.net/",        kategori: prototip}
+  - {ad: Motorobit,             url: "https://www.motorobit.com/",          kategori: prototip}
+  - {ad: Karaköy Elektronik,    url: "https://www.karakoyelektronik.com/",  kategori: prototip}
+  - {ad: Robocombo,             url: "https://robocombo.com/",              kategori: prototip}
+  - {ad: Robotzade,             url: "https://www.robotzade.com/",          kategori: prototip}
+  - {ad: Hatfon Elektronik,     url: "https://www.hatfon.com/",             kategori: prototip}
+  - {ad: Karaköy Komponent,     url: "https://karakoykomponent.com/",       kategori: prototip}
+  - {ad: Zenger Elektronik,     url: "https://zengerelektronik.com.tr/",    kategori: prototip}
+  - {ad: Elektrodepo,           url: "https://www.elektrodepo.com/",        kategori: prototip}
+  - {ad: Dorukan Store,         url: "https://www.dorukanstore.com/",       kategori: prototip}
+  - {ad: SAMM Market,           url: "https://market.samm.com/",            kategori: prototip}
+
+# ---------- Laboratuvar, ölçüm, atölye, ofis ----------
+  - {ad: Netes Mühendislik,     url: "https://www.netes.com.tr/",           kategori: lab}
+  - {ad: Partner Electronic,    url: "https://partnerelectronic.com/",      kategori: lab}
+  - {ad: Gama Teknik,           url: "https://gamateknik.com/",             kategori: lab}
+  - {ad: Yıldırım Elektronik,   url: "https://yildirimelektronik.com/",     kategori: lab}
+  - {ad: Voltaj.net,            url: "https://www.voltaj.net/",             kategori: lab}
+  - {ad: Würth Türkiye,         url: "https://eshop.wurth.com.tr/tr/TR/TRY/", kategori: lab}
+  - {ad: Nalburport,            url: "https://www.nalburport.com/",         kategori: lab}
+  - {ad: Beksan Teknik,         url: "https://www.beksanteknik.com/",       kategori: lab}
+  - {ad: ProOnsan,              url: "https://www.proonsan.com/",           kategori: lab}
+  - {ad: Set Teknik Hırdavat,   url: "https://setteknikhirdavat.com/",      kategori: lab}
+  - {ad: Avansas,               url: "https://www.avansas.com/",            kategori: lab}
+
+# ---------- Kutu / muhafaza (teklif ağırlıklı, kapalı) ----------
+  - {ad: Altınkaya,             url: "https://www.altinkaya.com/tr",        kategori: kutu,   aktif: false}
+
+# ---------- PCB ve kart dizgisi (teklif tabanlı, kapalı) ----------
+  - {ad: Güler Baskı Devre,     url: "https://www.gulerbaskilidevre.com/",  kategori: pcb,    aktif: false}
+  - {ad: ERKAR / Numune PCB,    url: "https://www.numunepcb.com.tr/",       kategori: pcb,    aktif: false}
+  - {ad: PCBWay Türkiye,        url: "https://pcbwaytr.com/",               kategori: pcb,    aktif: false}
+  - {ad: SMT Labs,              url: "https://smtlabs.com.tr/",             kategori: pcb,    aktif: false}
+  - {ad: Dizgi.tr,              url: "https://dizgi.tr/",                   kategori: pcb,    aktif: false}
+  - {ad: PCBWay,                url: "https://www.pcbway.com/",             kategori: pcb,    aktif: false}
+  - {ad: JLCPCB,                url: "https://jlcpcb.com/",                 kategori: pcb,    aktif: false}
+  - {ad: Baskı Devre,           url: "https://baskidevre.com.tr/",          kategori: pcb,    aktif: false}
+  - {ad: İzmir Numune PCB,      url: "https://www.izmirnumunepcb.com/",     kategori: pcb,    aktif: false}
+  - {ad: Aykutemk,              url: "https://aykutemk.com/",               kategori: pcb,    aktif: false}
+  - {ad: Oda SMT,               url: "https://odasmt.com/",                 kategori: pcb,    aktif: false}
+  - {ad: Utronix,               url: "https://u-tronix.com/",               kategori: pcb,    aktif: false}
+  - {ad: PCB Kolay,             url: "https://pcbkolay.com/",               kategori: pcb,    aktif: false}
+  - {ad: SCE Elektronik,        url: "https://www.sceelektronik.com/",      kategori: pcb,    aktif: false}
+  - {ad: WellPCB Turkey,        url: "https://wellpcbturkey.com/",          kategori: pcb,    aktif: false}
+
+# ---------- 3B baskı (teklif tabanlı, kapalı) ----------
+  - {ad: 3BOYUTKAT,             url: "https://3boyutkat.com/",              kategori: baski3d, aktif: false}
+  - {ad: 3D Fabrikam,           url: "https://www.3dfabrikam.com.tr/",      kategori: baski3d, aktif: false}
+  - {ad: Printable,             url: "https://www.printable.com.tr/",       kategori: baski3d, aktif: false}
+  - {ad: 3D Yanımda,            url: "https://3dyanimda.com/",              kategori: baski3d, aktif: false}
