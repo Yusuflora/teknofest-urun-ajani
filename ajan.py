@@ -62,6 +62,7 @@ class Urun(BaseModel):
     ozellikler: list[Ozellik]
     adet: str                    # görselde yazıyorsa, yoksa ""
     aramalar: list[str]          # en iyiden en genele 2-3 arama ifadesi
+    aday_parcalar: list[str]     # parça numarası verilmemiş genel komponent için önerilen gerçek parça numaraları
 
 
 class UrunListesi(BaseModel):
@@ -116,9 +117,13 @@ Kurallar:
 - Her ayrı ürün için bir kayıt üret. Görselde olmayan bilgiyi uydurma; bilinmeyen alanı "" bırak.
 - ozellikler: görselde yazan her teknik özellik. "kritik" = bu ürünü piyasadaki benzerlerinden ayıran ve \
 tutmazsa yanlış ürün olacak özellik (model/MPN, voltaj, kapasite, çap, konnektör tipi, frekans vb.).
-- aramalar: mağaza arama kutusuna yazılacak 2-3 ifade, en iyiden en genele. 1. ifade en spesifik olsun \
-(parça numarası/model varsa o). 2. ifade kısa Türkçe (ör. "lehim teli 0.8mm"). 3. ifade kısa İngilizce. \
-Gereksiz kelime ekleme, her ifade 2-6 kelime."""
+- aramalar: mağaza arama kutusuna yazılacak 2-4 KISA ifade. Mağaza aramaları kelimeyi aynen eşler: ek/ayraç \
+kullanma ("mosfeti", "MOSFET'i" değil "mosfet"), sayı+birimi bitişik yaz ("0.8mm"), 1-4 kelime. Parça numarası/model \
+varsa 1. ifade o olsun. Sonra kısa Türkçe ve kısa İngilizce genel ifade (ör. "lehim teli 0.8mm", "n kanal mosfet", \
+"solder wire"). Özellikleri ifadeye doldurma (mağaza aramasını bozar).
+- aday_parcalar: ürün parça numarası verilmemiş genel bir komponentse (MOSFET, diyot, regülatör, sensör, konnektör vb.), \
+özellikleri sağladığından EMİN olduğun, yaygın satılan en fazla 4 gerçek üretici parça numarası yaz. Emin değilsen \
+veya ürün parça numarasıyla aranmayan bir şeyse (kablo, vida, çanta, kumaş...) boş bırak. Uydurma."""
 
 
 def _medya_tipi(yol: Path) -> str:
@@ -132,7 +137,12 @@ def urunleri_oku(gorsel_yolu: str | Path | None = None, metin: str | None = None
         yol = Path(gorsel_yolu)
         gorsel = (yol.read_bytes(), _medya_tipi(yol))
     istek = metin or "Bu görseldeki satın alınacak ürünleri çıkar."
-    return llm.yapilandirilmis("gorsel", OKUMA_SISTEM, istek, UrunListesi, gorsel).urunler
+    urunler = llm.yapilandirilmis("gorsel", OKUMA_SISTEM, istek, UrunListesi, gorsel).urunler
+    for u in urunler:        # aday parça numaraları da arama ifadesi olur (genel ifadelerden sonra)
+        gorulen: set[str] = set()
+        u.aramalar = [q.strip() for q in [*u.aramalar, *u.aday_parcalar]
+                      if q.strip() and not (q.strip().lower() in gorulen or gorulen.add(q.strip().lower()))]
+    return urunler
 
 
 # --------------------------------------------------------------------------- 2) site arama
@@ -327,10 +337,13 @@ Kurallar:
 - durum="var": en az bir eşleşme (tam veya yakın) listelendi. durum="yok": kartlar var ama aranan türde ürün yok.
   durum="belirsiz": kartlar arama sonucu gibi görünmüyor (menü, blog, kategori listesi vb.).
 - Her mağaza için en fazla 3 eşleşme, en uygundan başla. aciklama tek kısa cümle.
+- Ürün genel bir komponentse (parça numarası verilmemişse) "Aday parça numaraları" listesi verilir. Kartta aday \
+parçalardan biri geçiyorsa uyum="yakin" bildir ve notuna parça numarasını ve kartta doğrulanamayan özelliği yaz; \
+özellikleri kartta görmeden "tam" deme.
 - Çıktıdaki siteler listesinde girdideki her mağaza tam bir kez, adı aynen yazılarak yer almalı."""
 
 BATCH_SITE = 6          # tek model çağrısında değerlendirilen site sayısı
-KART_SITE_BASINA = 12   # modele giden en fazla kart/site
+KART_SITE_BASINA = 16   # modele giden en fazla kart/site
 
 
 def _tokenlar(x: str) -> set[str]:
@@ -394,7 +407,8 @@ def _topla(site: Site, urun: Urun, max_sorgu: int) -> tuple[SiteSonucu, list[tup
 def _toplu_karar(urun: Urun, grup: list[tuple[SiteSonucu, list[tuple[str, str]]]]) -> dict[str, SiteKarari]:
     ozet = "\n".join(f"- {o.ad}: {o.deger}" + (" [KRİTİK]" if o.kritik else "") for o in urun.ozellikler)
     govde = [f"Aranan ürün: {urun.ad}\nMarka/model: {urun.marka_model or '-'}\n"
-             f"Üretici parça no: {urun.uretici_parca_no or '-'}\nÖzellikler:\n{ozet}\n"]
+             f"Üretici parça no: {urun.uretici_parca_no or '-'}\n"
+             f"Aday parça numaraları: {', '.join(urun.aday_parcalar) or '-'}\nÖzellikler:\n{ozet}\n"]
     for sonuc, kartlar in grup:
         satirlar = "\n".join(f"{i}. {m}  ->  {h}" for i, (m, h) in enumerate(kartlar, 1))
         govde.append(f"<magaza adi=\"{sonuc.site}\">\n{satirlar}\n</magaza>")
@@ -419,7 +433,7 @@ def _karari_isle(sonuc: SiteSonucu, kartlar: list[tuple[str, str]], k: SiteKarar
         sonuc.durum = "yok"
 
 
-def urunu_tara(urun: Urun, siteler: list[Site], max_sorgu: int = 2, calisan: int = 8,
+def urunu_tara(urun: Urun, siteler: list[Site], max_sorgu: int = 4, calisan: int = 8,
                ilerleme: Callable[[int, int, SiteSonucu], None] | None = None) -> list[SiteSonucu]:
     n, biten = len(siteler), 0
     sonuclar: list[SiteSonucu] = []
@@ -532,7 +546,7 @@ def main() -> int:
     p.add_argument("--hepsi", action="store_true", help="kapalı (aktif: false) siteleri de tara")
     p.add_argument("--modeller", action="store_true", help="Gemini anahtarınla kullanılabilen modelleri listele")
     p.add_argument("--tani", action="store_true", help="siteleri ücretsiz sına: arama adresi bulunabiliyor mu?")
-    p.add_argument("--max-sorgu", type=int, default=2, help="site başına denenecek arama ifadesi sayısı")
+    p.add_argument("--max-sorgu", type=int, default=4, help="site başına denenecek arama ifadesi sayısı")
     p.add_argument("--calisan", type=int, default=8, help="aynı anda taranan site sayısı")
     a = p.parse_args()
     if a.modeller:

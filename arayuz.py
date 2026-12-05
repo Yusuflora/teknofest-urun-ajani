@@ -51,7 +51,7 @@ with st.sidebar:
     secili = st.multiselect("Taranacak site grupları", kategoriler, default=varsayilan,
                             help="dagitici = büyük distribütörler · yerel = Türkiye komponent · "
                                  "prototip = robotik mağazaları · lab = ölçüm/atölye · pcb/baski3d/kutu = teklif tabanlı")
-    max_sorgu = st.slider("Site başına denenecek arama ifadesi", 1, 3, 2)
+    max_sorgu = st.slider("Site başına denenecek arama ifadesi", 1, 6, 4, help="Genel parçalarda (MOSFET gibi) ilk ifadeler genel arama, sonrakiler önerilen parça numaralarıdır.")
     hedef = [s for s in tum_siteler if s.kategori in secili]
     st.write(f"**{len(hedef)}** site taranacak")
 
@@ -81,6 +81,8 @@ if urunler:
     guncel = []
     for i, u in enumerate(urunler):
         with st.expander(f"{u.ad}" + (f" — {u.marka_model}" if u.marka_model else ""), expanded=True):
+            if u.aday_parcalar:
+                st.info("Önerilen aday parça numaraları (modelin tahmini; datasheet'ten doğrulayın): " + ", ".join(u.aday_parcalar))
             st.table([{"Özellik": o.ad, "Değer": o.deger, "Kritik": "●" if o.kritik else ""} for o in u.ozellikler])
             satirlar = st.text_area("Arama ifadeleri (satır başına bir tane; ilki en spesifik)",
                                     "\n".join(u.aramalar), key=f"aramalar_{i}", height=100)

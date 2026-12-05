@@ -24,5 +24,9 @@
  "https://gamateknik.com/": "https://gamateknik.com/urunler?q={q}",
  "https://www.voltaj.net/": "https://www.voltaj.net/arama?k={q}",
  "https://www.nalburport.com/": "https://www.nalburport.com/arama?q={q}",
- "https://www.avansas.com/": "https://www.avansas.com/search?q={q}"
+ "https://www.avansas.com/": "https://www.avansas.com/search?q={q}",
+ "https://www.e-komponent.com/": "https://www.e-komponent.com/arama?q={q}",
+ "https://farnell.samm.com/": "https://farnell.samm.com/search?q={q}",
+ "https://www.robotzade.com/": "https://www.robotzade.com/arama/{q}",
+ "https://www.elektronomi.com/": "https://www.elektronomi.com/arama?q={q}"
 }
